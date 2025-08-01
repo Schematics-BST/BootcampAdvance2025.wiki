@@ -33,22 +33,24 @@ Gin adalah ***framework* HTTP web** yang ringan namun sangat cepat di bahasa Go 
 
 # 1. Golang _Context_
 ## 1.1. Pengertian _Context_ pada Go  
-Context adalah package bawaan dalam Go yang digunakan untuk **mengelola proses komunikasi antar goroutine**, terutama dalam aplikasi HTTP. Context akan menyediakan mekanisme untuk mengontrol **_lifecycle, cancellation_** (pembatalan), dan **_propagation_** (penyebaran permintaan). 	
+_Context_ adalah _package_ bawaan dalam Go yang digunakan untuk **mengelola proses komunikasi antar goroutine**, terutama dalam aplikasi HTTP. Context akan menyediakan mekanisme untuk mengontrol **_lifecycle, cancellation_** (pembatalan), dan **_propagation_** (penyebaran permintaan). 	
 Fungsi utamanya meliputi:  
 * **_Cancelation_**: Memberi sinyal ke goroutine lain untuk menghentikan eksekusi.  
 * **_Timeout/Deadline_**: Menghentikan eksekusi jika waktu telah melebihi batas tertentu.  
 * **_Passing Value_**: Menyisipkan data seperti userID, traceID antar middleware dan handler tanpa perlu parameter eksplisit.  
-Context menjadi sangat penting dalam aplikasi _server-side_ agar proses tidak berjalan terus-menerus tanpa kontrol, khususnya ketika klien memutus koneksi atau terjadi _error_ internal.
+  
+
+Context menjadi sangat penting dalam aplikasi _server-side_ agar **proses tidak berjalan terus-menerus tanpa kontrol**, khususnya ketika klien memutus koneksi atau terjadi _error_ internal.
 
 ## 1.2. Cara Membuat dan Menggunakan _Context_
 Beberapa metode penting untuk membuat context :
-### **A. context.Background()**  
-Dasar dari semua function context. Biasanya digunakan di main function atau root request. Fungsi ini akan mengembalikan empty (kosong) dan tidak dapat dibatalkan karena merupakan root dari context tree.  
-### **B. context.WithTimeout() / context.WithDeadline()**  
-Digunakan untuk membuat context dengan batas waktu.  
+### **A. `context.Background()`**  
+Dasar dari semua _function context_. Biasanya digunakan di _main function_ atau _root request_. Fungsi ini akan **mengembalikan _empty_ (kosong) dan tidak dapat dibatalkan** karena merupakan root dari context tree.  
+### **B. `context.WithTimeout()` / `context.WithDeadline()`**  
+Digunakan untuk membuat **_context_ dengan batas waktu**.  
   
 Contoh :  
-Membuat context dengan batas waktu 2 detik dan menggunakannya untuk menyimulasikan operasi yang perlu waktu.  
+Membuat _context_ dengan batas waktu 2 detik dan menggunakannya untuk menyimulasikan operasi yang perlu waktu.  
 ```go
 package main
 
@@ -81,11 +83,13 @@ Output :
 ```go
 Task timed out
 ```  
-Dalam hal ini, function performTask() menyimulasikan tugas yang berjalan lama dan perlu waktu 5 detik untuk bisa selesai. Namun, karena context membatasi 2 detik, operasi dihentikan sebelum waktunya sehingga “Timed Out”  
-### **C. context.WithValue()**  
-Menyisipkan nilai dalam context untuk digunakan di handler. Fungsi ini digunakan untuk propagating (menyebarkan nilai) dan retrieving values (mengambil nilai). context.WithValue() sebaiknya hanya digunakan untuk data yang berkaitan dengan request-scoped dan bukan sebagai pengganti parameter eksplisit atau global config.  
+Dalam hal ini, _function_ `performTask()` menyimulasikan tugas yang berjalan lama dan perlu waktu 5 detik untuk bisa selesai. Namun, karena _context_ membatasi 2 detik, operasi dihentikan sebelum waktunya sehingga `Timed Out`  
+  
+### **C. `context.WithValue()`**  
+Menyisipkan nilai dalam _context_ untuk digunakan di _handler_. Fungsi ini digunakan untuk **_propagating_ (menyebarkan nilai) dan _retrieving values_ (mengambil nilai)**. `context.WithValue()` sebaiknya hanya digunakan untuk data yang berkaitan dengan _request-scoped_ dan **bukan sebagai pengganti parameter eksplisit** atau _global config_.  
+
 #### _**a. Propagating**_  
-Kita bisa menyebarkan context ke function atau goroutine dengan meneruskannya sebagai argumen. Hal ini memungkinkan untuk bisa berbagi context yang sama dan mengetahui pembatalan atau nilai lainnya. Contoh :  
+Kita bisa menyebarkan _context_ ke _function_ atau goroutine dengan **meneruskannya sebagai argumen**. Hal ini memungkinkan untuk bisa berbagi context yang sama dan mengetahui pembatalan atau nilai lainnya. Contoh :  
 ```go
 package main
 
@@ -113,10 +117,10 @@ Output :
 ```go
 User ID: 888
 ```  
-Dalam hal ini, context induk dibuat menggunakan context.Bacground(). Kemudian, context.WithValue() akan digunakan untuk melampirkan User ID ke context tersebut. Selanjutnya akan diteruskan lagi ke performTask() goroutine yang mengambil User ID menggunakan ctx.Value().  
+Dalam hal ini, _context_ induk dibuat menggunakan `context.Bacground()`. Kemudian, `context.WithValue()` akan digunakan untuk melampirkan `User ID` ke _context_ tersebut. Selanjutnya akan diteruskan lagi ke `performTask()` goroutine yang mengambil `User ID` menggunakan `ctx.Value()`.  
 
 #### _**b. Retrieving Values**_  
-Nilai (value) yang tersimpan dalam context bisa diambil, sehingga memungkinkan untuk mengakses data atau parameter penting dalam cakupan goroutine atau function tertentu. Contoh :  
+Nilai (_value_) yang tersimpan dalam _context_ bisa diambil, sehingga memungkinkan untuk mengakses data atau parameter penting dalam cakupan goroutine atau function tertentu. Contoh :  
 ```go
 package main
 
@@ -140,10 +144,10 @@ Output :
 ```go
 Processing request for User ID: 888
 ```  
-Dalam contoh, pertama, context dibuat dengan menyimpan User ID menggunakan context.WithValue(). Context tersebut kemudian akan diteruskan ke function processRequest, tempat untuk mengambil User ID menggunakan type assertion dan menggunakannya untuk proses selanjutnya.  
+Dalam contoh, pertama, _context_ dibuat dengan menyimpan `User ID` menggunakan `context.WithValue()`. _Context_ tersebut kemudian akan diteruskan ke function `processRequest()`, tempat untuk mengambil `User ID` menggunakan type assertion dan menggunakannya untuk proses selanjutnya.  
 
-### **D. context.WithCancel()**  
-Context bisa dibatalkan untuk menghentikan operasi yang sedang berlangsung sekaligus menyebarkan sinyal pembatalan ke goroutine terkait. Dengan membatalkan context, maka kebocoran sumber daya dapat dihindari dan memastikan penghentian operasi bersamaan dilakukan tepat waktu. Contoh :  
+### **D. `context.WithCancel()`**  
+_Context_ bisa dibatalkan untuk **menghentikan operasi yang sedang berlangsung sekaligus menyebarkan sinyal pembatalan** ke goroutine terkait. Dengan membatalkan context, maka kebocoran sumber daya dapat dihindari dan memastikan penghentian operasi bersamaan dilakukan tepat waktu. Contoh :  
 ```go
 package main
 
@@ -184,45 +188,45 @@ Performing task...
 Performing task...
 Task cancelled
 ```  
-Dalam hal ini, context dibuat dengan menggunakan context.WithCancel() yang akan membatalkan dan menunda. performTask goroutine akan terus menjalankan tugas hingga context dibatalkan. Setelah 2 detik, fungsi pembatalan akan memulai proses pembatalan dan goroutine yang mendeteksi sinyal tersebut akan segera menghentikan proses yang berlangsung. Terdapat juga ctx.Done(), yaitu channel yang akan tertutup (closed) ketika context dibatalkan atau timeout. Hal ini memungkinkan kita mendeteksi kapan harus berhenti bekerja untuk menghindari resource leak.  
+Dalam hal ini, _context_ dibuat dengan menggunakan `context.WithCancel()` yang akan membatalkan dan menunda. `performTask` goroutine akan terus menjalankan tugas hingga context dibatalkan. Setelah 2 detik, fungsi pembatalan akan memulai proses pembatalan dan goroutine yang mendeteksi sinyal tersebut akan segera menghentikan proses yang berlangsung. Terdapat juga `ctx.Done()`, yaitu channel yang akan tertutup (closed) ketika _context_ dibatalkan atau _timeout_. Hal ini memungkinkan kita mendeteksi kapan harus berhenti bekerja untuk menghindari resource leak.  
 
 ## 1.3. Integrasi _Context_ dengan Gin  
-Dalam framework Gin, terdapat dua jenis context yang sering digunakan yaitu *gin.Context yang merupakan context khusus dari Gin untuk mengelola HTTP request dan context.Context yaitu context standar dari Go untuk mengatur _lifecycle, cancelation, timeout,_ dan _passing value_ antar goroutine.  
+Dalam framework Gin, terdapat dua jenis _context_ yang sering digunakan yaitu `*gin.Context` yang merupakan **context khusus dari Gin** untuk mengelola HTTP request dan `context.Context` yaitu **context standar dari Go** untuk mengatur _lifecycle, cancelation, timeout,_ dan _passing value_ antar goroutine.  
 * Gin secara internal menyematkan context.Context melalui c.Request.Context().
   
-* ***gin.Context**  
-Merupakan context yang hanya berlaku dalam framework Gin. Fungsi utama:
+* **`*gin.Context`**  
+Merupakan _context_ yang hanya berlaku dalam framework Gin. Fungsi utama:
 a. Mengakses parameter (_query, path, body_)  
 b. Membaca dan menulis _header, status code._ 
 c. Binding dan validasi input  
 d. Menulis JSON atau HTML response  
 e. Menyimpan data lokal dengan set() dan get()  
 
-* **context.Context**  
-Merupakan fitur bawaan Go (context package) yang dirancang untuk :  
-a. Pembatalan request (cancel)  
-b. Pembatasan waktu (timeout, deadline)  
+* **`context.Context`**  
+Merupakan **fitur bawaan Go** (context package) yang dirancang untuk :  
+a. Pembatalan request (_cancel_)  
+b. Pembatasan waktu (_timeout, deadline_)  
 c. Penyebaran data (seperti trace ID, user ID, dsb.) antar middleware dan service  
 d. Komunikasi antar goroutine secara efisien  
-e. Context ini bersifat immutable, sehingga tidak bisa diubah, tapi bisa diturunkan atau ditambahkan (chaining context tree).  
+e. _Context_ ini bersifat **immutable**, sehingga tidak bisa diubah, tapi bisa diturunkan atau ditambahkan (_chaining context tree_).  
 
 # 2. Simple GIN server  
 Sebelum memahami routing yang lebih kompleks, kita perlu mengetahui bagaimana membuat dan menjalankan server paling dasar menggunakan Gin Framework. Alur kerjanya sebagai berikut :   
 **a. Inisialisasi Router**  
 Server menyiapkan router untuk menangani request.  
 **b. Menentukan Rute**  
-Misal GET /ping akan merespons permintaan HTTP GET ke path /ping.  
+Misal `GET /ping` akan merespons permintaan HTTP GET ke path /ping.  
 **c. Mendefinisikan Handler**  
 Handler akan membalas request tersebut dengan data (misalnya string atau JSON).  
 **d. Menjalankan Server**  
-Server akan mendengarkan di localhost:8080 dan merespons setiap request yang cocok.  
+Server akan mendengarkan di `localhost:8080` dan merespons setiap request yang cocok.  
   
 ## 2.1. Inisialisasi Router  
-Router adalah komponen utama dalam aplikasi web berbasis Gin yang bertanggung jawab menangani permintaan HTTP. Gin menyediakan dua cara untuk membuat router:  
-* **gin.Default()**  
-Mengembalikan router dengan middleware Logger dan Recovery secara otomatis. Cocok digunakan pada tahap awal.  
-* **gin.New()**  
-Mengembalikan router tanpa middleware tambahan. Cocok jika ingin kontrol penuh.  
+Router adalah komponen utama dalam aplikasi web berbasis Gin yang bertanggung jawab **menangani permintaan HTTP**. Gin menyediakan dua cara untuk membuat router:  
+* **`gin.Default()`**  
+Mengembalikan router dengan middleware Logger dan Recovery secara **otomatis**. Cocok digunakan pada tahap awal.  
+* **`gin.New()`**  
+Mengembalikan router **tanpa middleware tambahan**. Cocok jika ingin kontrol penuh.  
 
 ## 2.2. Menentukan Rute 
 Setelah router dibuat, kita menentukan bagaimana server merespons permintaan ke path tertentu.  
@@ -230,20 +234,20 @@ Contoh :
 ```go
 r.GET("/ping", ...)
 ```  
-Permintaan GET /ping akan diproses dengan handler yang ditentukan.  
+Permintaan `GET /ping` akan diproses dengan handler yang ditentukan.  
 
 ## 2.3. Mendefinisikan Handler  
-Handler adalah fungsi yang dijalankan ketika suatu rute dipanggil.  
+Handler adalah **fungsi yang dijalankan** ketika suatu rute dipanggil.  
 Contohnya :   
 ```go  
 func(c *gin.Context) {
     c.JSON(200, gin.H{"message": "pong"})
 }
 ```
-Fungsi ini menerima konteks (*gin.Context) dan digunakan untuk membalas permintaan, misalnya dengan JSON.   
+Fungsi ini menerima _context_ (`*gin.Context`) dan digunakan untuk membalas permintaan, misalnya dengan JSON.   
 
 ## 2.4. Menjalankan Server  
-Langkah terakhir adalah menjalankan server agar dapat menerima permintaan dari client. Secara default, Gin akan menggunakan port 8080.  
+Langkah terakhir adalah menjalankan server agar dapat menerima permintaan dari _client_. Secara **default**, Gin akan menggunakan `port 8080`.  
 ```go
 r.Run()
 ```
@@ -251,10 +255,11 @@ Ketika ada permintaan HTTP yang cocok dengan rute, Gin akan mengeksekusi handler
 
 
 # 3. Binding & Validasi Request  
-Saat membuat REST API, kita sering kali menerima input dari pengguna melalui body, query parameter, atau path. Proses binding bertugas mengubah data dari request menjadi objek Go, sedangkan validasi memastikan data tersebut sesuai aturan yang ditentukan. Gin mempermudah keduanya dengan mekanisme otomatis dan dukungan tag.  
+Saat membuat REST API, kita sering kali menerima input dari pengguna melalui _body, query parameter_, atau _path_. Proses **binding bertugas mengubah data dari request menjadi objek Go**, sedangkan **validasi memastikan data tersebut sesuai aturan** yang ditentukan. Gin mempermudah keduanya dengan mekanisme otomatis dan dukungan `tag`.  
 
 ## 3.1. Binding Data  
-Binding adalah proses mengikat data dari request (query, form, JSON, XML, URI) ke struktur struct di Go. Tujuannya adalah membuat penanganan data input menjadi lebih efisien, terstruktur, dan aman, tanpa parsing manual. Gin menyediakan dua set metode untuk binding :  
+Binding adalah **proses mengikat data dari request (_query, form,_ JSON, XML, URI) ke struktur struct di Go**. Tujuannya adalah membuat penanganan data input menjadi lebih efisien, terstruktur, dan aman, tanpa parsing manual. Gin menyediakan dua set metode untuk binding :  
+
 ### a. Must Bind  
 **Metode : `Bind`, `BindJSON`, `BindXML`, `BindQuery`, `BindYAML`.**  
 Metode-metode ini menggunakan MustbindWith di balik layar. Jika terjadi error saat binding, maka permintaan (request) akan langsung dihentikan dengan perintah c.AbortWithError(400, err).SetType(ErrorTypeBind).  
