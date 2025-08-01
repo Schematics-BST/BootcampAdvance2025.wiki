@@ -1,31 +1,31 @@
 # Daftar Isi
 
-1. **Golang *Context***  
-   1.1. Pengertian *Context* pada Go  
-   1.2. Cara Membuat dan Menggunakan *Context*  
-   1.3. Integrasi *Context* dengan *Gin*  
+1. [Golang _Context_](#1-golang-context)  
+   [1.1. Pengertian *Context* pada Go](#11-pengertian-context-pada-go)  
+   [1.2. Cara Membuat dan Menggunakan *Context*](#12-cara-membuat-dan-menggunakan-context)  
+   [1.3. Integrasi *Context* dengan *Gin*](#13-integrasi-context-dengan-gin)  
 
-2. **Simple *GIN* Server**  
-   2.1. Inisialisasi *Router*  
-   2.2. Menentukan *Rute*  
-   2.3. Mendefinisikan *Handler*  
-   2.4. Menjalankan *Server*  
+2. [Simple *GIN* Server](#2-simple-gin-server)  
+   [2.1. Inisialisasi *Router*](#21-inisialisasi-router)  
+   [2.2. Menentukan *Rute*](#22-menentukan-rute)  
+   [2.3. Mendefinisikan *Handler*](#23-mendefinisikan-handler)  
+   [2.4. Menjalankan *Server*](#24-menjalankan-server)  
 
-3. **Binding & Validasi *Request***  
-   3.1. *Binding* Data  
-   3.2. Validasi Data  
+3. [Binding & Validasi *Request*](#3-binding--validasi-request)  
+   [3.1. *Binding* Data](#31-binding-data)  
+   [3.2. Validasi Data](#32-validasi-data)  
 
-4. **Routing**  
-   4.1. Definisi *Routing*  
-   4.2. Membuat *Router* Dasar  
-   4.3. *Routing* dengan Metode *HTTP*  
-   4.4. *Routing* dengan Parameter  
-   4.5. *Routing Group*  
+4. [Routing](#4-routing)  
+   [4.1. Definisi *Routing*](#41-definisi-routing)  
+   [4.2. Membuat *Router* Dasar](#42-membuat-router-dasar)  
+   [4.3. *Routing* dengan Metode *HTTP*](#43-routing-dengan-metode-http)  
+   [4.4. *Routing* dengan Parameter](#44-routing-dengan-parameter)  
+   [4.5. *Routing Group*](#45-routing-group)  
 
-5. **Middleware (*Built-in* & *Custom*)**  
-   5.1. Pengertian *Middleware*  
-   5.2. *Built-in Middleware*  
-   5.3. *Custom Middleware*  
+5. [Middleware (*Built-in* & *Custom*)](#5-middleware-built-in--custom)  
+   [5.1. Pengertian *Middleware*](#51-pengertian-middleware)  
+   [5.2. *Built-in Middleware*](#52-built-in-middleware)  
+   [5.3. *Custom Middleware*](#53-custom-middleware)
 
 
 # Gin Framework  
