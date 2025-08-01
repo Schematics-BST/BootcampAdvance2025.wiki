@@ -188,7 +188,7 @@ Performing task...
 Performing task...
 Task cancelled
 ```  
-Dalam hal ini, _context_ dibuat dengan menggunakan `context.WithCancel()` yang akan membatalkan dan menunda. `performTask` goroutine akan terus menjalankan tugas hingga context dibatalkan. Setelah 2 detik, fungsi pembatalan akan memulai proses pembatalan dan goroutine yang mendeteksi sinyal tersebut akan segera menghentikan proses yang berlangsung. Terdapat juga `ctx.Done()`, yaitu channel yang akan tertutup (closed) ketika _context_ dibatalkan atau _timeout_. Hal ini memungkinkan kita mendeteksi kapan harus berhenti bekerja untuk menghindari resource leak.  
+Dalam hal ini, _context_ dibuat dengan menggunakan `context.WithCancel()` yang akan membatalkan dan menunda. `performTask` goroutine akan terus menjalankan tugas hingga context dibatalkan. Setelah 2 detik, fungsi pembatalan akan memulai proses pembatalan dan goroutine yang mendeteksi sinyal tersebut akan segera menghentikan proses yang berlangsung. Terdapat juga `ctx.Done()`, yaitu channel yang akan tertutup (closed) ketika _context_ dibatalkan atau _timeout_. Hal ini memungkinkan kita mendeteksi kapan harus berhenti bekerja untuk menghindari _resource leak_.  
 
 ## 1.3. Integrasi _Context_ dengan Gin  
 Dalam framework Gin, terdapat dua jenis _context_ yang sering digunakan yaitu `*gin.Context` yang merupakan **context khusus dari Gin** untuk mengelola HTTP request dan `context.Context` yaitu **context standar dari Go** untuk mengatur _lifecycle, cancelation, timeout,_ dan _passing value_ antar goroutine.  
@@ -215,7 +215,7 @@ Sebelum memahami routing yang lebih kompleks, kita perlu mengetahui bagaimana me
 **a. Inisialisasi Router**  
 Server menyiapkan router untuk menangani request.  
 **b. Menentukan Rute**  
-Misal `GET /ping` akan merespons permintaan HTTP GET ke path /ping.  
+Misal `GET /ping` akan merespons permintaan HTTP GET ke path `/ping`.  
 **c. Mendefinisikan Handler**  
 Handler akan membalas request tersebut dengan data (misalnya string atau JSON).  
 **d. Menjalankan Server**  
@@ -262,22 +262,22 @@ Binding adalah **proses mengikat data dari request (_query, form,_ JSON, XML, UR
 
 ### a. Must Bind  
 **Metode : `Bind`, `BindJSON`, `BindXML`, `BindQuery`, `BindYAML`.**  
-Metode-metode ini menggunakan MustbindWith di balik layar. Jika terjadi error saat binding, maka permintaan (request) akan langsung dihentikan dengan perintah c.AbortWithError(400, err).SetType(ErrorTypeBind).  
-Hal ini akan menetapkan status respons menjadi 400 Bad Request, dan header Content-Type akan diatur ke text/plain; charset=utf-8. Perlu dicatat bahwa jika kamu mencoba mengubah status respons setelah pemanggilan ini, akan muncul peringatan seperti :  
+Metode-metode ini menggunakan `MustbindWith` di balik layar. Jika terjadi _error_ saat binding, maka permintaan (_request_) akan langsung dihentikan dengan perintah `c.AbortWithError(400, err).SetType(ErrorTypeBind)`.  
+Hal ini akan menetapkan status respons menjadi `400 Bad Request` dan _header_ `Content-Type` akan diatur ke `text/plain;` `charset=utf-8`. Perlu dicatat bahwa jika kamu mencoba mengubah status respons setelah pemanggilan ini, akan muncul peringatan seperti :  
 ```go
 [GIN-debug] [WARNING] Headers were already written. Wanted to override status code 400 with 422.
 ```  
-Jika kamu ingin kontrol lebih besar atas perilaku ini, pertimbangkan untuk menggunakan metode alternatif seperti SholdBind.  
+Jika kamu ingin kontrol lebih besar atas perilaku ini, pertimbangkan untuk menggunakan metode alternatif seperti `ShouldBind`.  
 
 ### b. Should Bind  
 **Metode : `ShouldBind`, `ShouldBindJSON`, `ShouldBindXML`, `ShouldBindQuery`, `ShouldBindYAML`.**  
-Metode-metode ini menggunakan ShouldBindWith di balik layar. Jika terjadi error saat binding, maka error akan dikembalikan (return) ke developer dan menjadi tanggung jawab developer untuk menangani request serta error-nya dengan cara yang sesuai. Cocok dipakai jika ingin menambahkan logika validasi khusus atau memberikan respons yang lebih informatif kepada pengguna.  
+Metode-metode ini menggunakan `ShouldBindWith` di balik layar. Jika terjadi _error_ saat binding, maka **_error_ akan dikembalikan (_return_) ke developer** dan menjadi tanggung jawab developer untuk menangani request serta error-nya dengan cara yang sesuai. Cocok dipakai jika ingin menambahkan logika validasi khusus atau memberikan respons yang lebih informatif kepada pengguna.  
 
 ## 3.2. Validasi Data  
-Pada struct yang dibuat oleh pengguna, biasanya terdapat tag validasi yang sesuai. Tag validasi membantu kita memastikan bahwa data yang diinputkan mematuhi format yang disyaratkan. Misalnya input tidak boleh kosong, sesuai format, berada dalam rentang nilai tertentu, atau sesuai kondisi yang ditentukan (custom). Gin memfasilitasi validasi dengan mudah melalui binding tag pada struct, menggunakan library pihak ketiga:[ go-playground/validator](https://github.com/go-playground/validator). Library validasi utama Gin sendiri adalah validator.v10 yang dilakukan secara otomatis saat proses binding data.  
+Pada struct yang dibuat oleh pengguna, biasanya terdapat tag validasi yang sesuai. **Tag validasi membantu kita memastikan bahwa data yang diinputkan mematuhi format yang disyaratkan**. Misalnya input tidak boleh kosong, sesuai format, berada dalam rentang nilai tertentu, atau sesuai kondisi yang ditentukan (custom). Gin memfasilitasi validasi dengan mudah melalui binding tag pada struct, menggunakan library pihak ketiga:[ go-playground/validator](https://github.com/go-playground/validator). Library validasi utama Gin sendiri adalah validator.v10 yang dilakukan secara otomatis saat proses binding data.  
 
 ### a. Mendefinisikan Struktur  
-Tag binding:“...” digunakan untuk menyisipkan validasi langsung pada field struct.  
+Tag `binding:“...”` digunakan untuk menyisipkan validasi langsung pada field struct.  
 ```go
 type User struct {
 ID          uint   `json:"id" uri:"details"`
@@ -296,10 +296,11 @@ Digunakan untuk memastikan kolom tersebut berisi alamat email yang valid.
 Digunakan untuk memastikan pengisian nomor telepon mengikuti format E.164.  
 * `binding:"iso3166_1_alpha2"`  
 Digunakan untuk memastikan input  kode negara mengikuti format ISO 3166-1 alpha-2.  
+  
 Dari beberapa tag di atas, e164 dan iso3166_1_alpha2 bukan bawaan dari validator.v10 sehingga pengguna harus menambahkannya sebagai validasi kustom atau library eksternal.  
 
-### b. Membuat Fungsi Main()  
-Fungsi main() untuk menyiapkan mesin Gin dan menentukan titik akhir POST untuk membuat pengguna.  
+### b. Membuat Fungsi `Main()`  
+Fungsi `main()` untuk **menyiapkan server Gin dan menentukan titik akhir POST** untuk menerima data pengguna.  
 ```go
 func main() {
 r := gin.Default()
@@ -333,7 +334,7 @@ r := gin.Default()
 ```
 
 ### c. Error Handling Validasi  
-ShouldBinJSON akan mengikat permintaan JSON yang masuk ke struct dan memvalidasinya secara otomatis. Pada bagian fungsi main sebelumnya, kegagalan validasi akan menampilkan 400 Bad Requests Error. Cara lainnya untuk memudahkan pengguna, bisa juga diatur agar menampilkan detail error dengan cara sebagai berikut :   
+`ShouldBinJSON` akan mengikat permintaan JSON yang masuk ke struct dan memvalidasinya secara otomatis. Pada bagian fungsi main sebelumnya, kegagalan validasi akan menampilkan `400 Bad Requests Error`. Cara lainnya untuk memudahkan pengguna, bisa juga diatur agar menampilkan detail error dengan cara sebagai berikut :   
 ```go
 import "github.com/go-playground/validator/v10"
 
@@ -350,8 +351,9 @@ if err := c.ShouldBindJSON(&input); err != nil {
 ```  
 
 ### d. Validasi Custom  
-Validasi bisa diatur agar sesuai dengan aturan dari pengguna. Ada 2 cara dalam membuat validasi custom :  
-* Mendaftarkan Validasi Custom  
+Validasi bisa diatur **agar sesuai dengan aturan dari pengguna**, biasanya karena aturan default dianggap tidak cukup. Ada 2 cara dalam membuat validasi custom :  
+* **Mendaftarkan Validasi Custom**  
+Gunakan `RegisterValidation()`.  
 ```go
 import "github.com/go-playground/validator/v10"
 
@@ -368,7 +370,7 @@ func main() {
 }
 ```
 
-* Menggunakannya di Struct  
+* **Menggunakannya di Struct** 
 ```go
 type CoolInput struct {
     Word string `json:"word" binding:"required,is-cool"`
@@ -377,7 +379,7 @@ type CoolInput struct {
 
 # 4. Routing  
 ## 4.1. Definisi Routing  
-Routing dalam Gin adalah proses menentukan endpoint (jalur URL) mana yang akan menangani permintaan HTTP tertentu. Gin menggunakan metode seperti GET, POST, PUT, DELETE, dll., untuk menentukan fungsi mana yang akan dieksekusi saat permintaan datang ke path tertentu. Contoh :  
+**Routing** dalam Gin adalah** proses menentukan endpoint (jalur URL) mana yang akan menangani permintaan HTTP tertentu**. Gin menggunakan metode seperti `GET`, `POST`, `PUT`, `DELETE`, dll., untuk menentukan fungsi mana yang akan dieksekusi saat permintaan datang ke path tertentu. Contoh :  
 ```go
 r := gin.Default()
 r.GET("/ping", func(c *gin.Context) {
@@ -385,10 +387,10 @@ r.GET("/ping", func(c *gin.Context) {
 })
 r.Run() // default listen on :8080
 ```  
-Ketika ada request ke GET /ping, handler di atas akan dijalankan dan mengembalikan {"message": "pong"}.  
+Ketika ada request ke `GET /ping`, handler di atas akan dijalankan dan mengembalikan `{"message": "pong"}`.  
 
 ## 4.2. Membuat Router Dasar  
-Untuk memulai perutean dasar di Gin, pertama-tama kita perlu menyiapkan server Gin. Hal ini dapat dilakukan menggunakan gin.Default(), fungsi yang mengembalikan penunjuk ke mesin Gin baru dengan middleware bawaan. 
+Untuk memulai perutean dasar di Gin, pertama-tama kita perlu menyiapkan server Gin. Hal ini dapat dilakukan menggunakan `gin.Default()`, fungsi yang mengembalikan penunjuk ke mesin Gin baru dengan middleware bawaan. 
 ```go
 goCopy codeimport "github.com/gin-gonic/gin"
 
@@ -399,13 +401,14 @@ func main() {
 ```
 
 ## 4.3. Routing dengan Metode HTTPS  
-Kita dapat menentukan rute menggunakan metode HTTP seperti GET, POST, PUT, dan DELETE. Gin menyediakan sintaksis sederhana untuk menentukan rute menggunakan metode-metode ini. Berikut contoh cara menentukan rute yang merespons permintaan GET :  
+Kita dapat menentukan rute menggunakan metode HTTP seperti `GET`, `POST`, `PUT`, dan `DELETE`. Gin menyediakan sintaksis sederhana untuk menentukan rute menggunakan metode-metode ini. Berikut contoh cara menentukan rute yang merespons permintaan `GET` :  
 ```go
 r.GET("/hello", func(c *gin.Context) {
     c.String(http.StatusOK, "Hello, World!")
 })
 ```  
-Contoh di atas akan mendefinisikan route untuk /hello. Ketika client mengirimkan GET request ke /hello, fungsi anonymous akan terpanggil. Dalam contoh ini, akan direspon dengan text “Hello, World!” dan status kode OK.
+Contoh di atas akan mendefinisikan _route_ untuk `/hello`. Ketika _client_ mengirimkan `GET` request ke `/hello`, fungsi anonymous akan terpanggil. Dalam contoh ini, akan direspon dengan text `Hello, World!` dan status kode `OK`.  
+
 Sintaks untuk mendefinisikan metode HTTPS lain menggunakan Gin Router :  
 ```go
 r.POST("/users", func(c *gin.Context) {
@@ -423,17 +426,17 @@ r.DELETE("/users/:id", func(c *gin.Context) {
 
 ## 4.4. Routing dengan Parameter  
 ### a. Dynamic  
-Gin memungkinkan parameter dinamis untuk dimasukkan ke dalam rute menggunakan “:param”. Hal ini memungkinkan developer untuk menangani permintaan dengan nilai parameter yang berbeda tanpa harus membuat rute terpisah untuk setiap skenario. Contoh :  
+Gin memungkinkan **parameter dinamis** untuk dimasukkan ke dalam rute menggunakan `:param. Hal ini memungkinkan developer untuk menangani permintaan dengan nilai parameter yang berbeda tanpa harus membuat rute terpisah untuk setiap skenario. Contoh :  
 ```go  
 r.GET("/user/:name", func(c *gin.Context) {
     name := c.Param("name")
     c.String(200, "Hello %s", name)
 })
 ```  
-Dalam contoh, rute /user/:name akan mencocokkan permintaan apapun dengan rute yang dimulai dengan /user/ diikuti oleh parameter name. Misal mengakses /user/BST, respons : Hello BST.  
+Dalam contoh, rute `/user/:name` akan mencocokkan permintaan apapun dengan rute yang dimulai dengan `/user/` diikuti oleh parameter `name`. Misal mengakses `/user/BST`, respons : `Hello BST`.  
 
 ### b. Query  
-Parameter kueri digunakan untuk memberikan informasi tambahan ke server dalam bentuk pasangan key-value. Pasangan ini dapat diakses menggunakan Query(), metode objek Context. Contoh :  
+Parameter kueri digunakan untuk **memberikan informasi tambahan** ke server dalam bentuk pasangan `key-value`. Pasangan ini dapat diakses menggunakan `Query()`, metode objek Context. Contoh :  
 ```go
 r.GET("/users", func(c *gin.Context) {
     name := c.Query("name")
@@ -441,10 +444,10 @@ r.GET("/users", func(c *gin.Context) {
     // Handle request with name and age query parameters
 })
 ```  
-Pada contoh, rute /users akan menyocokkan permintaan apapun dengan jalur yang dimulai dengan /users serta menyertakan parameter kueri name dan age.  
+Pada contoh, rute `/users` akan menyocokkan permintaan apapun dengan jalur yang dimulai dengan `/users` serta menyertakan parameter kueri `name` dan `age`.  
 
 ## 4.5. Routing Group  
-Gin juga memungkinkan pengelompokan rute dengan awalan yang sama menggunakan Group(). Hal ini berguna untuk mengatur rute dalam aplikasi yang lebih besar dan untuk menerapkan middleware ke beberapa rute sekaligus. Contoh :   
+Gin juga memungkinkan pengelompokan rute dengan awalan yang sama menggunakan `Group()`. Hal ini berguna untuk mengatur rute dalam aplikasi yang lebih besar dan untuk menerapkan middleware ke beberapa rute sekaligus. Contoh :   
 ```go
 v1 := r.Group("/v1")
 {
@@ -466,34 +469,34 @@ v2 := r.Group("/v2")
     })
 }
 ```
-Dalam contoh di atas, rute untuk versi 1 dan 2, users dan article dikelompokkan (group) menggunakan metode Group(). Hal ini mengizinkan penanganan permintaan untuk beberapa versi rute dalam aplikasi yang sama.  
+Dalam contoh di atas, rute untuk versi 1 dan 2, users dan article dikelompokkan (_group_) menggunakan metode `Group()`. Hal ini mengizinkan **penanganan permintaan untuk beberapa versi rute dalam aplikasi yang sama**.  
 
-# 5. Middleware (Built in & Custom)  
+# 5. _Middleware (Built in & Custom)_  
 ## 5.1. Pengertian Middleware  
-Middleware adalah fungsi yang dijalankan sebelum atau sesudah handler utama dipanggil dalam proses permintaan (request). Middleware biasanya digunakan untuk :   
-* Logging (mencatat request)  
-* Authentication/Authorization   
+**Middleware adalah fungsi yang dijalankan sebelum atau sesudah handler utama dipanggil** dalam proses permintaan (_request_). Middleware biasanya digunakan untuk :   
+* _Logging_ (mencatat request)  
+* _Authentication/Authorization_   
 * Validasi data  
-* Menangani panic  
-* Manipulasi header/respons  
+* Menangani _panic _ 
+* Manipulasi _header/respons_  
 Dalam Gin, middleware berbentuk fungsi seperti berikut :  
 ```go
 func(c *gin.Context)
 ```
-Fungsi ini dapat melanjutkan eksekusi ke handler berikutnya dengan c.Next() atau menghentikan eksekusi dengan c.Abort(). Middleware juga dapat membaca menggunakan c.Request() dan memodifikasi menggunakan c.Writer().  
+Fungsi ini dapat **melanjutkan** eksekusi ke handler berikutnya dengan `c.Next()` atau **menghentikan** eksekusi dengan `c.Abort()`. Middleware juga dapat **membaca** menggunakan `c.Request()` dan **memodifikasi** menggunakan `c.Writer()`.  
 
 ## 5.2. Built-in Middleware  
-Gin menyediakan beberapa middleware bawaan (built-in) yang siap digunakan :
-### a. gin.Logger()  
+Gin menyediakan beberapa **middleware bawaan** (built-in) yang siap digunakan :
+### a. `gin.Logger()`  
 * Mencetak log dari setiap request HTTP yang masuk.  
-* Log berisi informasi seperti path, status, waktu eksekusi, dsb.  
-* Cocok digunakan saat development atau debugging.  
+* Log berisi informasi seperti _path_, status, waktu eksekusi, dsb.  
+* Cocok digunakan saat _development_ atau _debugging_.  
 ```go
 router:=gin.New()
 router.Use(gin.Logger())
 ```
 
-### b. gin.Recovery()  
+### b. `gin.Recovery()`  
 * Menangkap panic yang terjadi dalam handler, lalu mengembalikan HTTP 500.  
 * Mencegah crash dan menampilkan log error yang jelas.  
 ```go
@@ -502,7 +505,7 @@ r.Use(gin.Recovery())
 ```  
 
 ## 5.3. Custom Middleware  
-Custom middleware memungkinkan kita membuat logika khusus sesuai kebutuhan aplikasi. Contoh :  
+Custom middleware memungkinkan kita membuat **logika khusus sesuai kebutuhan aplikasi**. Contoh :  
 ```go
 func LoggerMiddleware() gin.HandlerFunc {
     return func(c *gin.Context) {
@@ -518,7 +521,7 @@ func LoggerMiddleware() gin.HandlerFunc {
     }
 }
 ```  
-Middleware di atas digunakan untuk mencatat informasi setiap permintaan (request) yang masuk. Fungsi ini mencatat waktu saat request diterima, melanjutkan proses ke handler berikutnya menggunakan c.Next(), lalu menghitung durasi pemrosesan (latency) setelah handler selesai. Informasi yang dicatat meliputi path yang diakses, status HTTP yang dikembalikan, dan lama waktu proses. Middleware ini berguna untuk melakukan logging kinerja dan memantau performa server secara manual.
+Middleware di atas digunakan untuk mencatat informasi setiap permintaan (_request_) yang masuk. Fungsi ini mencatat waktu saat request diterima, melanjutkan proses ke handler berikutnya menggunakan `c.Next()`, lalu menghitung durasi pemrosesan (_latency_) setelah handler selesai. Informasi yang dicatat meliputi path yang diakses, status HTTP yang dikembalikan, dan lama waktu proses. Middleware ini berguna untuk melakukan logging kinerja dan memantau performa server secara manual.
 
 
 
