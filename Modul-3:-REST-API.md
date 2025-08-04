@@ -1,38 +1,60 @@
+# BAB 3: REST API dalam Golang
 
-# REST API dengan Golang
+## Daftar Isi
+- [3.1 Definisi REST API](#31-definisi-rest-api)
+- [3.2 Method REST API](#32-method-rest-api)
+- [3.3 Package net/http](#33-package-nethttp)
+- [3.4 Simple HTTP Server](#34-simple-http-server)
+- [3.5 Request & Response (net/http)](#35-request--response-nethttp)
+- [3.6 Routing dengan net/http](#36-routing-dengan-nethttp)
+- [3.7 Middleware (net/http)](#37-middleware-nethttp)
+- [3.8 REST API dengan Gin dan GORM](#38-rest-api-dengan-gin-dan-gorm)
+  - [3.8.1 Instalasi Gin](#381-instalasi-gin)
+  - [3.8.2 Hello World dengan Gin](#382-hello-world-dengan-gin)
+  - [3.8.3 Routing dan CRUD](#383-routing-dan-crud)
+  - [3.8.4 Definisi Struct Produk](#384-definisi-struct-produk)
+  - [3.8.5 Instalasi GORM & MySQL Driver](#385-instalasi-gorm--mysql-driver)
+  - [3.8.6 Koneksi Database](#386-koneksi-database)
+  - [3.8.7 CRUD dengan GORM](#387-crud-dengan-gorm)
+- [3.9 Testing API dengan Postman](#39-testing-api-dengan-postman)
 
-REST API (Representational State Transfer API) adalah salah satu komponen inti dalam pengembangan backend aplikasi modern. REST API memungkinkan komunikasi antara client (seperti aplikasi web atau mobile) dengan server backend, biasanya menggunakan protokol HTTP. Konsep REST API sangat cocok diterapkan di banyak skenario seperti pengiriman data dinamis, sinkronisasi antar sistem, hingga layanan pihak ketiga yang bersifat publik. Saat kamu membuka aplikasi cuaca dan langsung melihat prediksi hujan, atau scroll Instagram dan melihat feed terbaru, sebenarnya kamu sedang berinteraksi dengan REST API di balik layar. REST API membuat pertukaran data menjadi cepat, efisien, dan terstruktur.
+---
 
-REST API merupakan implementasi dari arsitektur REST yang diperkenalkan oleh Roy Fielding. REST adalah gaya arsitektur komunikasi berbasis protokol HTTP yang menekankan prinsip sederhana seperti statelessness, penggunaan resource URI, serta format pertukaran data yang ringan seperti JSON. Dalam praktiknya, REST API menggunakan berbagai HTTP method seperti GET, POST, PUT, dan DELETE untuk mengakses atau memanipulasi resource di server. Resource ini biasanya direpresentasikan dalam bentuk JSON karena mudah dibaca manusia dan juga ringan untuk dikirimkan. Secara sederhana, analogi REST API bisa dibayangkan seperti saat kita memesan makanan di restoran. Kita memesan ke pelayan (client membuat request), pesanan disampaikan ke dapur (server memproses permintaan), lalu makanan disajikan ke meja kita (server mengirimkan response).
+## 3.1 Definisi REST API
+REST API (Representational State Transfer API) adalah gaya arsitektur untuk membangun layanan web berbasis HTTP. API ini memungkinkan client (frontend/mobile) berkomunikasi dengan server (backend). Contoh analogi sederhananya adalah ketika kamu membuka aplikasi ojek online, aplikasi tersebut mengakses REST API untuk mendapatkan data lokasi driver, memesan ojek, dan lain sebagainya.
 
-Dalam komunikasi REST API, method HTTP bertindak sebagai instruksi yang menjelaskan tindakan yang ingin dilakukan pada data. Beberapa method yang paling umum digunakan adalah:
+Karakteristik utama:
+- Stateless
+- Berbasis resource (URL merepresentasikan data)
+- Format ringan (umumnya JSON)
 
-- **GET**: Mengambil data dari server (misalnya daftar user)
-- **POST**: Mengirim data baru ke server (misalnya membuat akun baru)
-- **PUT**: Memperbarui data yang sudah ada (misalnya mengedit profil)
-- **DELETE**: Menghapus data dari server (misalnya menghapus postingan)
+## 3.2 Method REST API
 
-Metode-metode ini seperti kata kerja dalam komunikasi antar sistem. Masing-masing memberikan arti terhadap apa yang akan dilakukan terhadap suatu resource. Dalam praktiknya, method ini bisa dikombinasikan dengan endpoint seperti:
-- `GET /produk` – Menampilkan semua produk
-- `POST /produk` – Menambahkan produk baru
-- `PUT /produk/1` – Mengupdate produk dengan ID 1
-- `DELETE /produk/1` – Menghapus produk dengan ID 1
+| Method | Deskripsi |
+|--------|-----------|
+| GET    | Mengambil data dari server |
+| POST   | Menambahkan data ke server |
+| PUT    | Memperbarui data yang ada |
+| DELETE | Menghapus data dari server |
 
-Go menyediakan package bawaan bernama `net/http` untuk menangani komunikasi HTTP baik dari sisi client maupun server. Dengan package ini, kita dapat:
-- Membuat dan menjalankan HTTP server
-- Menentukan routing dan endpoint
-- Menangani request dan mengembalikan response
-- Membuat middleware sederhana
+Contoh endpoint:
+- `GET /produk`
+- `POST /produk`
+- `PUT /produk/1`
+- `DELETE /produk/1`
 
-Untuk menggunakannya, cukup import:
+## 3.3 Package net/http
 
+Package `net/http` adalah package standar Golang untuk membangun server HTTP.
+
+Fungsi dasar:
 ```go
 import "net/http"
 ````
 
-Package ini sangat ringan dan efisien. Sangat cocok untuk yang benar-benar ingin memahami cara kerja dasar dari server HTTP di Go.
+## 3.4 Simple HTTP Server
 
-Contoh sederhana HTTP server menggunakan Go dan `net/http`:
+Contoh server dasar:
 
 ```go
 package main
@@ -43,7 +65,7 @@ import (
 )
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintf(w, "Halo dari REST API Go!")
+	fmt.Fprint(w, "Halo dari REST API Go!")
 }
 
 func main() {
@@ -52,81 +74,223 @@ func main() {
 }
 ```
 
-Penjelasan:
+## 3.5 Request & Response (net/http)
 
-* `http.HandleFunc("/")`: menghubungkan path root ke fungsi `helloHandler`
-* `http.ListenAndServe(":8080", nil)`: menjalankan server di port 8080
-
-Ketika kita membuka `http://localhost:8080`, akan muncul tulisan "Halo dari REST API Go!" di browser.
-
-Dalam REST API, kita akan berurusan dengan dua objek utama:
-
-* `http.Request`: objek permintaan dari client
-* `http.ResponseWriter`: objek untuk menuliskan respons ke client
-
-Contoh membaca query string dari URL:
+Contoh membaca query parameter:
 
 ```go
 func handler(w http.ResponseWriter, r *http.Request) {
 	nama := r.URL.Query().Get("nama")
-	fmt.Fprintf(w, "Halo, %s!", nama)
+	fmt.Fprintf(w, "Halo %s", nama)
 }
 ```
 
-Jika kita akses URL: `http://localhost:8080?nama=Ayu`, maka akan menghasilkan output: `Halo, Ayu!`
-
-Contoh mengirim JSON response:
+Contoh mengirim response JSON:
 
 ```go
-func jsonHandler(w http.ResponseWriter, r *http.Request) {
-	data := map[string]string{"pesan": "Selamat datang di REST API"}
+func jsonResponse(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(data)
+	fmt.Fprint(w, `{"pesan": "Berhasil"}`)
 }
 ```
 
-Anggaplah `Request` adalah surat permintaan dari user, dan `ResponseWriter` adalah amplop balasan yang dikirim kembali oleh server.
+## 3.6 Routing dengan net/http
 
-Routing adalah proses menentukan fungsi mana yang akan menangani permintaan ke URL tertentu. Dalam `net/http`, routing bisa dilakukan secara manual dengan `http.HandleFunc()`.
-
-Contoh:
+Contoh routing:
 
 ```go
-http.HandleFunc("/users", usersHandler)
 http.HandleFunc("/produk", produkHandler)
 ```
 
-Jika kamu ingin routing yang lebih fleksibel (misalnya path dinamis seperti `/users/:id`), kamu bisa gunakan router pihak ketiga seperti:
+Untuk routing dinamis disarankan menggunakan:
 
 * `github.com/gorilla/mux`
 * `github.com/go-chi/chi`
 
-Middleware adalah fungsi perantara yang dijalankan sebelum (atau sesudah) handler utama. Middleware sangat berguna untuk:
+## 3.7 Middleware (net/http)
 
-* Logging (mencatat setiap request)
-* Autentikasi (cek token/jwt)
-* Penanganan error/panic
-* Manipulasi header
+Middleware digunakan untuk logging, autentikasi, dll.
 
-Contoh middleware logging dan penggunaannya:
+Contoh:
 
 ```go
 func loggingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		log.Println("Request masuk:", r.Method, r.URL.Path)
+		log.Printf("Request: %s %s", r.Method, r.URL.Path)
 		next.ServeHTTP(w, r)
 	})
 }
+```
+
+---
+
+## 3.8 REST API dengan Gin dan GORM
+
+### 3.8.1 Instalasi Gin
+
+```bash
+go get -u github.com/gin-gonic/gin
+```
+
+### 3.8.2 Hello World dengan Gin
+
+```go
+package main
+
+import "github.com/gin-gonic/gin"
 
 func main() {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/", helloHandler)
-
-	loggedMux := loggingMiddleware(mux)
-	http.ListenAndServe(":8080", loggedMux)
+	r := gin.Default()
+	r.GET("/", func(c *gin.Context) {
+		c.JSON(200, gin.H{"pesan": "Halo dunia dengan Gin"})
+	})
+	r.Run(":8080")
 }
 ```
 
-Middleware itu seperti “satpam” yang menjaga gerbang. Semua permintaan masuk dicek dulu, baru boleh lanjut ke ruang utama (handler).
+### 3.8.3 Routing dan CRUD
 
+```go
+r.GET("/produk", GetAllProduk)
+r.GET("/produk/:id", GetProdukByID)
+r.POST("/produk", CreateProduk)
+r.PUT("/produk/:id", UpdateProduk)
+r.DELETE("/produk/:id", DeleteProduk)
+```
 
+### 3.8.4 Definisi Struct Produk
+
+```go
+type Produk struct {
+	ID    uint   `json:"id" gorm:"primaryKey"`
+	Nama  string `json:"nama"`
+	Harga int    `json:"harga"`
+}
+```
+
+### 3.8.5 Instalasi GORM & MySQL Driver
+
+```bash
+go get -u gorm.io/gorm
+go get -u gorm.io/driver/mysql
+```
+
+### 3.8.6 Koneksi Database
+
+```go
+import (
+	"gorm.io/driver/mysql"
+	"gorm.io/gorm"
+)
+
+var DB *gorm.DB
+
+func InitDB() {
+	dsn := "root:@tcp(127.0.0.1:3306)/tokoku?charset=utf8mb4&parseTime=True&loc=Local"
+	database, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
+	if err != nil {
+		panic("Gagal koneksi database")
+	}
+
+	database.AutoMigrate(&Produk{})
+	DB = database
+}
+```
+
+### 3.8.7 CRUD dengan GORM
+
+**Tambah Produk**
+
+```go
+func CreateProduk(c *gin.Context) {
+	var produk Produk
+	if err := c.ShouldBindJSON(&produk); err != nil {
+		c.JSON(400, gin.H{"error": err.Error()})
+		return
+	}
+	DB.Create(&produk)
+	c.JSON(201, produk)
+}
+```
+
+**Ambil Semua Produk**
+
+```go
+func GetAllProduk(c *gin.Context) {
+	var produk []Produk
+	DB.Find(&produk)
+	c.JSON(200, produk)
+}
+```
+
+**Ambil Produk Berdasarkan ID**
+
+```go
+func GetProdukByID(c *gin.Context) {
+	id := c.Param("id")
+	var produk Produk
+
+	if err := DB.First(&produk, id).Error; err != nil {
+		c.JSON(404, gin.H{"error": "Produk tidak ditemukan"})
+		return
+	}
+	c.JSON(200, produk)
+}
+```
+
+**Update Produk**
+
+```go
+func UpdateProduk(c *gin.Context) {
+	id := c.Param("id")
+	var produk Produk
+
+	if err := DB.First(&produk, id).Error; err != nil {
+		c.JSON(404, gin.H{"error": "Produk tidak ditemukan"})
+		return
+	}
+
+	if err := c.ShouldBindJSON(&produk); err != nil {
+		c.JSON(400, gin.H{"error": err.Error()})
+		return
+	}
+
+	DB.Save(&produk)
+	c.JSON(200, produk)
+}
+```
+
+**Hapus Produk**
+
+```go
+func DeleteProduk(c *gin.Context) {
+	id := c.Param("id")
+	var produk Produk
+
+	if err := DB.Delete(&produk, id).Error; err != nil {
+		c.JSON(404, gin.H{"error": "Produk tidak ditemukan"})
+		return
+	}
+
+	c.JSON(200, gin.H{"pesan": "Produk berhasil dihapus"})
+}
+```
+
+---
+
+## 3.9 Testing API dengan Postman
+
+Gunakan Postman untuk mengetes API:
+
+1. **GET** `http://localhost:8080/produk` — Ambil semua produk
+2. **POST** `http://localhost:8080/produk` — Tambah produk:
+
+```json
+{
+  "nama": "Mouse Wireless",
+  "harga": 150000
+}
+```
+
+3. **PUT** `http://localhost:8080/produk/1` — Update produk
+4. **DELETE** `http://localhost:8080/produk/1` — Hapus produk
