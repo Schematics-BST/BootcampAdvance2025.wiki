@@ -1,4 +1,4 @@
-# Bab 2: Pengenalan bahasa Golang
+# BAB 2: Pengenalan bahasa Golang
 
 # 2.1 Go modules
 
@@ -10,7 +10,7 @@ Go modules merupakan tools untuk manajemen dependensi resmi milik Go. Modules di
 
 Command **“go mod init”** digunakan untuk menginisialisasi project baru. Mari langsung praktekan saja. Buat folder baru, bisa via CLI (cmd, Powershell, Terminal, dll)
 
-```
+```bash
 mkdir first_module
 cd first_module
 go mod init first_module
@@ -31,7 +31,7 @@ Pengembangan aplikasi Go pastinya tak akan jauh dari hal-hal yang berbau CLI ata
 
 Command go mod init digunakan untuk inisialisasi project pada Go yang menggunakan Go Modules. Untuk nama project bisa menggunakan apapun, tapi umumnya disamakan dengan nama direktori/folder.Nama project ini penting karena nantinya berpengaruh pada import path sub packages yang ada dalam project tersebut.
 
-```
+```bash
 mkdir <project-name>
 cd <project-name>
 go mod init <project-name>
@@ -67,7 +67,7 @@ func main() {
 
 *Command* go get digunakan untuk men-download package atau *dependency*. Sebagai contoh, penulis ingin men-download package Kafka driver untuk Go pada project first_module, maka command-nya kurang lebih seperti berikut:
 
-```
+```bash
 cd first_module
 go get github.com/segmentio/kafka-go
 ```
