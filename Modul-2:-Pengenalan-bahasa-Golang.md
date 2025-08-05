@@ -15,11 +15,12 @@ mkdir first_module
 cd first_module
 go mod init first_module
 ```
-![Enter image alt description](Images/9WU_Image_1.png)
+<img width="499" height="282" alt="Screenshot 2025-07-25 185821" src="https://github.com/user-attachments/assets/16e21cf2-0ac1-44b6-95ae-03a3c992be1e" />
+
 
 Eksekusi perintah **go mod init** menghasilkan satu buah file baru bernama **go.mod**. File ini digunakan oleh Go toolchain untuk menandai bahwa folder di mana file tersebut berada adalah folder project. Jadi pastikan untuk tidak menghapus file tersebut.
 
-![Enter image alt description](Images/ILu_Image_2.png)
+<img width="339" height="47" alt="Screenshot 2025-07-26 132655" src="https://github.com/user-attachments/assets/c1c67d84-5e61-482c-be9d-aea52513b401" />
 
 # 2.2 Go Command
 
@@ -52,7 +53,7 @@ Command ini digunakan untuk vendoring
 
 *Command* go run digunakan untuk eksekusi file program, yaitu file yang ber-ekstensi .go. Cara penggunaannya dengan menuliskan *command* tersebut diikuti argumen nama file. Berikut adalah contoh penerapan go run untuk eksekusi file program main.go yang tersimpan di path first_module yang path tersebut sudah diinisialisasi menggunakan go mod init.
 
-![Enter image alt description](Images/oSe_Image_3.png)
+<img width="394" height="91" alt="Screenshot 2025-07-26 133727" src="https://github.com/user-attachments/assets/63d65e29-7743-4d4e-a0ca-6c8e1a1e333f" />
 
 *Command* go run hanya bisa digunakan pada file yang nama package-nya adalah main contohnya seperti program berikut.
 
@@ -72,7 +73,7 @@ cd first_module
 go get github.com/segmentio/kafka-go
 ```
 
-![Enter image alt description](Images/8Dy_Image_4.png)
+<img width="547" height="167" alt="Screenshot 2025-07-26 134544" src="https://github.com/user-attachments/assets/517ebec0-5a75-4bfc-b5e3-25d6e9e164a9" />
 
 
 Pada contoh di atas, bisa dilihat bahwa URL [github.com/segmentio/kafka-go](http://github.com/segmentio/kafka-go) merupakan URL package kafka-go. Package yang sudah terunduh tersimpan dalam temporary folder yang ter-link dengan project folder di mana *command* go get dieksekusi, menjadikan project tersebut bisa meng-*import* package yang telah di-download. Command go get **harus dijalankan dalam folder project**. Jika dijalankan di-luar path project maka dependency yang ter-unduh akan ter-link dengan GOPATH, bukan dengan project.
@@ -116,7 +117,7 @@ Pembuatan goroutine baru ditandai dengan keyword go. Contohnya pada statement go
 
 Fungsi fmt.Scanln() mengakibatkan proses jalannya aplikasi berhenti di baris itu (**blocking**) hingga user menekan tombol enter. Hal ini perlu dilakukan karena ada kemungkinan waktu selesainya eksekusi goroutine print() lebih lama dibanding waktu selesainya goroutine utama main(), mengingat bahwa keduanya sama-sama asnychronous. Jika itu terjadi, goroutine yang belum selesai secara paksa dihentikan prosesnya karena goroutine utama sudah selesai dijalankan. Output : 
 
-![Enter image alt description](Images/VvI_Image_5.png)
+<img width="409" height="195" alt="Screenshot 2025-07-26 140111" src="https://github.com/user-attachments/assets/7515a221-9328-4b02-84f6-a8bb67c44fc1" />
 
 # 2.4 Struktur Umum Folder Proyek 
 
@@ -367,6 +368,9 @@ func main() {
 ```
 Keyword var di atas digunakan untuk deklarasi variabel, contohnya bisa dilihat pada firstName dan lastName. Nilai variabel firstName diisi langsung ketika deklarasi, berbeda dibanding lastName yang nilainya diisi setelah baris kode deklarasi, hal seperti ini diperbolehkan di Go.
 
+<img width="357" height="39" alt="Screenshot 2025-07-26 144507" src="https://github.com/user-attachments/assets/5a900728-64c4-468d-875f-a41c15b04bfd" />
+
+
 ## 2.5.2. Deklarasi Variabel Menggunakan Keyword var
 
 Pada kode di atas bisa dilihat bagaimana sebuah variabel dideklarasikan dan diisi nilainya. Keyword var digunakan untuk membuat variabel baru. Skema penggunaan keyword var:
@@ -453,7 +457,7 @@ one, isFriday, twoPointTwo, say := 1, true, 2.2, "hello"
 
 Go memiliki aturan unik yang jarang dimiliki bahasa lain, yaitu tidak boleh ada satupun variabel yang menganggur. Artinya, semua variabel yang dideklarasikan harus digunakan. Jika ada variabel yang tidak digunakan tapi dideklarasikan, error akan muncul pada saat kompilasi dan program tidak akan bisa di-run.
 
-![Enter image alt description](Images/yhp_Image_6.png)
+<img width="423" height="51" alt="Screenshot 2025-07-26 150003" src="https://github.com/user-attachments/assets/39f7926e-c7e8-486b-b98a-28366328c304" />
 
 *Underscore* (_) adalah *reserved variable* yang bisa dimanfaatkan untuk menampung nilai yang tidak dipakai. Bisa dibilang variabel ini merupakan keranjang sampah.
 ```go
@@ -549,7 +553,7 @@ fmt.Printf("bilangan desimal: %.3f\n", decimalNumber)
 ```
 Pada kode di atas, variabel decimalNumber akan memiliki tipe data float32, karena nilainya berada di cakupan tipe data tersebut.
 
-![Enter image alt description](Images/WLC_Image_7.png)
+<img width="469" height="55" alt="Screenshot 2025-07-26 150650" src="https://github.com/user-attachments/assets/09e4a491-bfed-4ecf-afed-c7168577c62b" />
 
 String format %f digunakan untuk memformat data numerik desimal menjadi string. Digit desimal yang akan dihasilkan adalah **6 digit**. Pada contoh di atas, hasil format variabel decimalNumber adalah 2.620000. Jumlah digit yang muncul bisa dikontrol menggunakan %.nf, tinggal ganti n dengan angka yang diinginkan. Contoh: %.3f maka akan menghasilkan 3 digit desimal, %.10f maka akan menghasilkan 10 digit desimal.
 
@@ -580,7 +584,7 @@ fmt.Println(message)
 ```
 Ketika dijalankan, output akan muncul sama persis sesuai nilai variabel message di atas. Tanda petik dua akan muncul, baris baru juga muncul, sama persis.
 
-![Enter image alt description](Images/AIH_Image_8.png)
+<img width="431" height="66" alt="Screenshot 2025-07-26 151041" src="https://github.com/user-attachments/assets/a37d3ffd-d974-4c5d-8318-eaf0aa17a80c" />
 
 ## 2.6.5. Nilai nil & Zero Value
 
@@ -645,6 +649,9 @@ fmt.Printf("nilai %d (%t) \n", value, isEqual)
 ```
 Pada kode di atas, terdapat statement operasi aritmatika yang hasilnya ditampung oleh variabel value. Selanjutnya, variabel tersebut dibandingkan dengan angka **2** untuk dicek apakah nilainya sama. Jika iya, maka hasilnya adalah true, jika tidak maka false. Nilai hasil operasi perbandingan tersebut kemudian disimpan dalam variabel isEqual.
 
+<img width="379" height="36" alt="Screenshot 2025-07-26 151344" src="https://github.com/user-attachments/assets/12ea8d2e-9883-4673-b064-91ab42fde1ed" />
+
+
 Untuk memunculkan nilai bool menggunakan fmt.Printf(), bisa gunakan layout format %t.
 
 ## 2.7.3. Operator Logika
@@ -675,6 +682,8 @@ var leftReverse = !left
 fmt.Printf("!left \t\t(%t) \n", leftReverse)
 ```
 Hasil dari operator logika sama dengan hasil dari operator perbandingan, yaitu berupa boolean.
+
+<img width="410" height="68" alt="Screenshot 2025-07-26 151553" src="https://github.com/user-attachments/assets/2df71b53-78b3-4170-bfbc-c16daf064de0" />
 
 Berikut penjelasan statemen operator logika pada kode di atas.
 
@@ -714,7 +723,7 @@ if point == 10 {
 ```
 Dari ke-empat kondisi di atas, yang terpenuhi adalah if point > 5, karena nilai variabel point memang lebih besar dari 5. Maka blok kode tepat di bawah kondisi tersebut akan dieksekusi (blok kode ditandai kurung kurawal buka dan tutup), hasilnya text "lulus" muncul sebagai output.
 
-![Enter image alt description](Images/Ktf_Image_9.png)
+<img width="408" height="34" alt="Screenshot 2025-07-26 151752" src="https://github.com/user-attachments/assets/b3488db8-85d7-4ee4-9f91-83c2869ac608" />
 
 Penulisan if else Go diawali dengan keyword if kemudian diikuti nilai percabangan dan blok kode ketika kondisi terpenuhi. Ketika kondisinya tidak terpenuhi akan blok kode else dipanggil (jika blok kode else tersebut ada). Ketika ada banyak kondisi, gunakan else if.
 
@@ -847,7 +856,7 @@ default:
 ```
 Di contoh, setelah pengecekan case (point < 8) && (point > 3) selesai, dilanjut ke pengecekan case point < 5, karena ada fallthrough di situ. Dan kondisi case < 5 tersebut dianggap true meskipun secara logika harusnya tidak terpenuhi.
 
-![Enter image alt description](Images/4X0_Image_10.png)
+ <img width="410" height="49" alt="Screenshot 2025-07-26 152909" src="https://github.com/user-attachments/assets/52d55c28-0479-4bd4-8b06-c9208177d41b" />
 
 ## 2.8.8. Percabangan Bersarang
 
@@ -892,7 +901,7 @@ for i := 0; i < 5; i++ {
 ```
 Loop di atas hanya akan berjalan ketika variabel i bernilai di bawah 5, dengan ketentuan setiap kali Loop, nilai variabel i akan di-iterasi atau ditambahkan 1 (i++ artinya ditambah satu, sama seperti i = i + 1). Karena i pada awalnya bernilai 0, maka Loop akan berlangsung 5 kali, yaitu ketika i bernilai 0, 1, 2, 3, dan 4.
 
-![Enter image alt description](Images/FOd_Image_11.png)
+<img width="457" height="103" alt="Screenshot 2025-07-26 153433" src="https://github.com/user-attachments/assets/7ec85993-7f3d-4462-b9a4-5ed67553b936" />
 
 ## 2.9.2. Keyword for Dengan Argumen Hanya Kondisi
 
@@ -986,7 +995,7 @@ Kode di atas akan lebih mudah dicerna jika dijelaskan secara berurutan. Berikut 
 3. Ketika i lebih besar dari 8, maka Loop akan berhenti.
 4. Nilai i ditampilkan.
 
-![Enter image alt description](Images/H0o_Image_12.png)
+<img width="365" height="85" alt="Screenshot 2025-07-26 153856" src="https://github.com/user-attachments/assets/fa78fdf2-fb1e-4235-acbc-864014cc1bca" />
 
 ## 2.9.6. Loop Bersarang
 
@@ -1003,7 +1012,7 @@ for i := 0; i < 5; i++ {
 ```
 Pada kode di atas, untuk pertama kalinya fungsi fmt.Println() dipanggil tanpa disisipkan parameter. Cara seperti ini bisa digunakan untuk menampilkan baris baru. Kegunaannya sama seperti output dari statement fmt.Print("\n").
 
-![Enter image alt description](Images/Ztq_Image_13.png)
+<img width="440" height="98" alt="Screenshot 2025-07-26 153943" src="https://github.com/user-attachments/assets/9c2e2d3b-26d7-4c3b-aaf6-4485fdf973e5" />
 
 ## 2.9.7. Pemanfaatan Label Dalam Loop
 
@@ -1025,7 +1034,7 @@ for i := 0; i < 5; i++ {
 Tepat sebelum keyword for terluar, terdapat baris kode outerLoop:. Maksud dari kode tersebut adalah disiapkan sebuah label bernama outerLoop untuk for di bawahnya. Nama label bisa diganti dengan nama lain (dan harus diakhiri dengan tanda titik dua atau *colon* (:) ).
 Pada for bagian dalam, terdapat percabangan untuk pengecekan nilai i. Ketika nilai tersebut sama dengan 3, maka break dipanggil dengan target adalah Loop yang dilabeli outerLoop, Loop tersebut akan dihentikan.
 
-![Enter image alt description](Images/KQy_Image_14.png)
+<img width="521" height="275" alt="Screenshot 2025-07-26 154051" src="https://github.com/user-attachments/assets/77198cc7-cfbb-44a7-8adb-561c5e43af79" />
 
 # 2.10 Fungsi 
 
@@ -1065,7 +1074,7 @@ Fungsi tersebut dipanggil dalam main(), dalam pemanggilannya disisipkan dua buah
 
 Di dalam printMessage(), nilai arr yang merupakan slice string digabungkan menjadi sebuah string dengan pembatas adalah karakter **spasi**. Penggabungan slice dapat dilakukan dengan memanfaatkan fungsi strings.Join() (berada di dalam package strings).
 
-![Enter image alt description](Images/EJ3_Image_15.png)
+<img width="431" height="36" alt="Screenshot 2025-07-26 155057" src="https://github.com/user-attachments/assets/002f5d9e-48ce-444f-b399-ca3b69f5e1f6" />
 
 ## 2.10.2. Fungsi Dengan Return Value / Nilai Balik
 
@@ -1104,7 +1113,7 @@ func randomWithRange(min, max int) int {
 ```
 Fungsi randomWithRange() didesain untuk *generate* angka acak sesuai dengan range yang ditentukan lewat parameter, yang kemudian angka tersebut dijadikan nilai balik fungsi.
 
-![Enter image alt description](Images/1i1_Image_16.png)
+<img width="395" height="65" alt="Screenshot 2025-07-26 155349" src="https://github.com/user-attachments/assets/edda17c7-e396-4586-9d19-6b52927de289" />
 
 Cara menentukan tipe data nilai balik fungsi adalah dengan menuliskan tipe data yang diinginkan setelah kurung parameter. Bisa dilihat pada kode di atas, bahwa int merupakan tipe data nilai balik fungsi randomWithRange().
 ```go
@@ -1181,7 +1190,7 @@ Fungsi divideNumber() dirancang tidak memiliki nilai balik. Fungsi ini dibuat un
 
 Di dalamnya terdapat proses validasi nilai variabel pembagi, jika nilainya adalah 0, maka akan ditampilkan pesan bahwa pembagian tidak bisa dilakukan, lalu proses dihentikan pada saat itu juga (dengan memanfaatkan keyword return). Jika nilai pembagi valid, maka proses pembagian diteruskan.
 
-![Enter image alt description](Images/mNV_Image_17.png)
+<img width="465" height="67" alt="Screenshot 2025-07-26 155747" src="https://github.com/user-attachments/assets/ae516534-ed54-49f2-99ec-be38e42ff8a7" />
 
 # 2.11 Pointer
 
@@ -1216,7 +1225,7 @@ fmt.Println("numberB (address) :", numberB)  // 0xc20800a220
 ```
 Variabel numberB dideklarasikan bertipe pointer int dengan nilai awal adalah referensi variabel numberA (bisa dilihat pada kode &numberA). Dengan ini, variabel numberA dan numberB menampung data dengan referensi alamat memori yang sama.
 
-![Enter image alt description](Images/Qke_Image_18.png)
+<img width="364" height="86" alt="Screenshot 2025-07-26 165822" src="https://github.com/user-attachments/assets/f7dd56d2-9f83-4458-966b-85c9f6f3430d" />
 
 Variabel pointer jika di-print akan menghasilkan string alamat memori (dalam notasi heksadesimal), contohnya seperti numberB yang diprint menghasilkan 0xc20800a220.
 
@@ -1228,7 +1237,7 @@ Ketika salah satu variabel pointer di ubah nilainya, sedang ada variabel lain ya
 
 Variabel numberA dan numberB memiliki referensi memori yang sama. Perubahan pada salah satu nilai variabel tersebut akan memberikan efek pada variabel lainnya. Pada contoh di atas, numberA nilainya di ubah menjadi 5. membuat nilai asli variabel numberB ikut berubah menjadi 5.
 
-![Enter image alt description](Images/fhC_Image_19.png)
+<img width="449" height="174" alt="Screenshot 2025-07-26 170051" src="https://github.com/user-attachments/assets/c20a1b2d-b9ae-45c7-ac5d-4dc7d6612950" />
 
 ## 2.11.3. Parameter Pointer
 
@@ -1252,7 +1261,7 @@ Fungsi change() memiliki 2 parameter, yaitu original yang tipenya adalah pointer
 Fungsi change() kemudian diimplementasikan di main. Variabel number yang nilai awalnya adalah 4 diambil referensi-nya lalu digunakan sebagai parameter pada pemanggilan fungsi change().
 Nilai variabel number berubah menjadi 10 karena perubahan yang terjadi di dalam fungsi change adalah pada variabel pointer.
 
-![Enter image alt description](Images/kHR_Image_20.png)
+<img width="380" height="54" alt="Screenshot 2025-07-26 170228" src="https://github.com/user-attachments/assets/ac9b33f6-7ead-46bd-8012-542026b008e8" />
 
 # 2.12 Struct & Interface
 
@@ -1299,7 +1308,7 @@ Semua property variabel objek pada awalnya memiliki zero value sesuai tipe datan
 
 Property variabel objek bisa diakses nilainya menggunakan notasi titik, contohnya s1.name. Nilai property-nya juga bisa diubah, contohnya s1.grade = 2.
 
-![Enter image alt description](Images/F70_Image_21.png)
+<img width="359" height="50" alt="Screenshot 2025-07-26 170941" src="https://github.com/user-attachments/assets/bd6a9340-8a97-403b-91fd-0b1df0a5bad1" />
 
 ### 2.12.A.3. Inisialisasi Object Struct
 
@@ -1348,7 +1357,7 @@ s2 adalah variabel pointer hasil cetakan struct student. s2 menampung nilai refe
 
 Meskipun s2 bukan variabel asli, property nya tetap bisa diakses seperti biasa. Inilah keistimewaan property dalam objek pointer, tanpa perlu di-dereferensi nilai asli property tetap bisa diakses. Pengisian nilai pada property tersebut juga bisa langsung menggunakan nilai asli, contohnya seperti s2.name = "Khaslana”
 
-![Enter image alt description](Images/mec_Image_22.png)
+<img width="393" height="83" alt="Screenshot 2025-07-26 173426" src="https://github.com/user-attachments/assets/d9b2e709-8170-4a23-92d9-09c0694910ac" />
 
 ### 2.12.A.5. Embedded Struct
 
@@ -1705,7 +1714,7 @@ Perhatikan kode di atas. Variabel objek bangunDatar bertipe interface hitung. Va
 
 Dari variabel tersebut, method luas() dan keliling() diakses. Secara otomatis Golang akan mengarahkan pemanggilan method pada interface ke method asli milik struct yang bersangkutan.
 
-![Enter image alt description](Images/5EF_Image_23.png)
+<img width="472" height="136" alt="Screenshot 2025-07-26 180523" src="https://github.com/user-attachments/assets/8bf427c0-c508-4f2e-b581-d5a7895b3c98" />
 
 Method jariJari() pada struct lingkaran tidak akan bisa diakses karena tidak terdefinisi dalam interface hitung. Pengaksesannya secara paksa menyebabkan error.
 
@@ -1784,4 +1793,4 @@ Bisa dilihat di kode di atas, lewat interface hitung, method luas(), keliling(),
 
 Method pointer bisa diakses lewat variabel objek biasa dan variabel objek pointer. Variabel objek yang dicetak menggunakan struct yang memiliki method pointer, jika ditampung ke dalam variabel interface, harus diambil referensi-nya terlebih dahulu. Contohnya bisa dilihat pada kode di atas var bangunRuang hitung = &kubus{4}.
 
-![Enter image alt description](Images/2wu_Image_24.png)
+<img width="398" height="86" alt="Screenshot 2025-07-26 180930" src="https://github.com/user-attachments/assets/feaff73c-d8f7-468a-8112-10a54d835346" />
