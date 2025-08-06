@@ -1,4 +1,4 @@
-# Bab 5: Database & GORM
+# BAB 5: Database & GORM
 
 # 5.1 Jenis-jenis Database (Relasional dan Non Relasional)
 
@@ -908,9 +908,17 @@ err := gorm.G[Email](db).Where("id = ? AND name = ?", 10, "jinzhu").Delete(ctx)
 
 #### 1. Generic API
 
-|
-|
+```go
+ctx := context.Background()
 
+// Delete by ID
+err := gorm.G[Email](db).Where("id = ?", 10).Delete(ctx)
+// DELETE from emails where id = 10;
+
+// Delete with additional conditions
+err := gorm.G[Email](db).Where("id = ? AND name = ?", 10, "jinzhu").Delete(ctx)
+// DELETE from emails where id = 10 AND name = "jinzhu";
+```
 #### 2. Traditional API
 
 ```go
