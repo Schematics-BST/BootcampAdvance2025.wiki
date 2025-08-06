@@ -1,3 +1,41 @@
+## Daftar Isi
+
+* [Instalasi GO](#instalasi-go)
+  * [Persyaratan Sistem](#persyaratan-sistem)
+  * [Langkah 1: Download Golang](#langkah-1-download-golang)
+  * [Langkah 2: Instalasi Golang](#langkah-2-instalasi-golang)
+    * [Untuk Windows](#untuk-windows)
+    * [Untuk macOS](#untuk-macos)
+    * [Untuk Linux (Debian/Ubuntu)](#untuk-linux-debianubuntu)
+  * [Langkah 3: Verifikasi Instalasi](#langkah-3-verifikasi-instalasi)
+  * [Langkah 4: Konfigurasi VS Code](#langkah-4-konfigurasi-vs-code)
+    * [1. Instal Ekstensi Go di VS Code](#1-instal-ekstensi-go-di-vs-code)
+    * [2. Instal Tools Tambahan (Otomatis)](#2-instal-tools-tambahan-otomatis)
+  * [Langkah 5: Uji Coba Kode Go di VS Code](#langkah-5-uji-coba-kode-go-di-vs-code)
+  * [Bantuan](#bantuan)
+* [Instalasi PostgreSQL](#instalasi-postgresql)
+  * [Persyaratan Sistem](#persyaratan-sistem-1)
+  * [Langkah 1: Download PostgreSQL](#langkah-1-download-postgresql)
+  * [Langkah 2: Instalasi PostgreSQL](#langkah-2-instalasi-postgresql)
+    * [Untuk Windows](#untuk-windows-1)
+    * [Untuk macOS](#untuk-macos-1)
+    * [Untuk Linux (Ubuntu/Debian)](#untuk-linux-ubuntudebian)
+  * [Langkah 3: Verifikasi dan Konfigurasi Awal PostgreSQL](#langkah-3-verifikasi-dan-konfigurasi-awal-postgresql)
+  * [Langkah 4: Penyelesaian instalasi PostgreSQL](#langkah-4-penyelesaian-instalasi-postgresql)
+  * [Bantuan](#bantuan-1)
+* [Instalasi Postman](#instalasi-postman)
+  * [Persyaratan Sistem](#persyaratan-sistem-2)
+  * [Langkah 1: Download Postman](#langkah-1-download-postman)
+  * [Langkah 2: Proses Instalasi](#langkah-2-proses-instalasi)
+    * [Untuk Windows](#untuk-windows-2)
+    * [Untuk macOS](#untuk-macos-2)
+    * [Untuk Linux (Debian/Ubuntu)](#untuk-linux-debianubuntu-1)
+  * [Langkah 3: Konfigurasi Awal](#langkah-3-konfigurasi-awal)
+  * [Langkah 4: Verifikasi Instalasi](#langkah-4-verifikasi-instalasi)
+  * [Bantuan](#bantuan-2)
+
+---
+
 ## Instalasi GO
 Berikut ini adalah langkah-langkah untuk meng-*install* bahasa pemrograman `GO (Golang)` serta konfigurasi agar dapat digunakan dan dikompilasi menggunakan Visual Studio Code.
 
