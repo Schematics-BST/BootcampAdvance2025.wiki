@@ -1,9 +1,29 @@
 ##Daftar isi
 * [6.1 Apa itu Postman](#61-apa-itu-postman)
+  * [Fungsi Utama Postman:](#fungsi-utama-postman)
 * [6.2 Struktur Dasar dalam Postman](#62-struktur-dasar-dalam-postman)
+  * [1. Workspace](#1-workspace)
+  * [2. Collections (Koleksi)](#2-collections-koleksi)
+  * [3. Request (Permintaan API)](#3-request-permintaan-api)
+  * [4. Environment (Lingkungan) & Variables (Variabel)](#4-environment-lingkungan--variables-variabel)
+  * [5. Tests (Skrip Pengujian)](#5-tests-skrip-pengujian)
+  * [6. History (Riwayat)](#6-history-riwayat)
+  * [7. API Documentation](#7-api-documentation)
+  * [8. Mock Server](#8-mock-server)
+  * [9. Monitors](#9-monitors)
 * [6.3 Membuat request API](#63-membuat-request-api)
+  * [1. GET request](#1-get-request)
+  * [2. POST request](#2-post-request)
+  * [3. PUT request](#3-put-request)
+  * [4. PATCH request](#4-patch-request)
+  * [5. DELETE request](#5-delete-request)
 * [6.4 Environment dan Variabel](#64-environment-dan-variabel)
+  * [Konsep Dasar](#konsep-dasar)
+  * [Contoh Penggunaan](#contoh-penggunaan)
+  * [Saran dan Rekomendasi](#saran-dan-rekomendasi)
 * [6.5 Authorization (Bearer Token)](#65-authorization-bearer-token)
+  * [Cara membuat *bearer token*](#cara-membuat-bearer-token)
+  * [Contoh penggunaan *bearer token*](#contoh-penggunaan-bearer-token)
 
 ---
 
@@ -244,6 +264,9 @@ Banyak `API` modern melindungi aksesnya dengan sistem *authorization*, agar hany
 Authorization: Bearer <acceesToken>
 ```
 
+---
+
+### Cara membuat *bearer token*
 Di `Postman`, kamu bisa menambahkan *token* ini agar `server` mengenali bahwa kamu adalah pengguna yang sah. Berikut adalah tutorial untuk menggunakan `bearer token` menggunakan `API`: `https://simple-books-api.click`
 * Tambahkan *request* baru. Pada halaman *request*, pilih metode `POST` yang ada di *dropdown*.
 * Masukkan **URL** *endpoint* (contoh: `https://simple-books-api.click/api-clients`).
@@ -263,7 +286,10 @@ Di `Postman`, kamu bisa menambahkan *token* ini agar `server` mengenali bahwa ka
 Simpan `accesToken` yang muncul pada *collection environment* melalui opsi *edit* yang ada di titik tiga sebelah kanan *collection*, dan menuju opsi variabel. Masukkan *token* dari *output* yang keluar ke bagian **“CURRENT VALUE”**. Selanjutnya, maka akan terlihat seperti berikut.
 ![naming-accessToken](https://github.com/Schematics-BST/BootcampAdvance2025/blob/main/assets/6n.png)
 	
-Apabila sudah berhasil sampai sini, maka kamu sudah berhasil membuat *token* yang digunakan untuk *authorization*. Selanjutnya, kita akan mencoba melakukan *request* `POST` dengan menggunakan *orders* melalui *authorization*. Berikut langkah-langkahnya :
+Apabila sudah berhasil sampai sini, maka kamu sudah berhasil membuat *token* yang digunakan untuk *authorization*. 
+
+### Contoh penggunaan *bearer token*
+Setelah berhasil membuat token untuk *authorization*, Selanjutnya, kita akan mencoba melakukan *request* `POST` dengan menggunakan *orders* melalui *authorization*. Berikut langkah-langkahnya :
 * Tambahkan *request* baru. Pada halaman *request*, pilih metode `POST` yang ada di *dropdown*.
 * Masukkan `URL` *endpoint* (contoh: `https://simple-books-api.click/orders`).
 * Pilih tab `Authorization`. Lalu pada opsi *dropdown* `type` pilih opsi **Bearer Token**, kemudian masukkan *token* yang telah disimpan di variabel `<accesToken>` dengan mengaksesnya menggunakan sintaks `{{accesToken}}`. Maka seharusnya akan terlihat sebagai berikut.
