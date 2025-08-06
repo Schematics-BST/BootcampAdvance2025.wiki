@@ -1,4 +1,4 @@
-##Daftar isi
+## Daftar isi
 * [6.1 Apa itu Postman](#61-apa-itu-postman)
   * [Fungsi Utama Postman:](#fungsi-utama-postman)
 * [6.2 Struktur Dasar dalam Postman](#62-struktur-dasar-dalam-postman)
