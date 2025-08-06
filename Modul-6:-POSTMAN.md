@@ -47,12 +47,8 @@ Melalui `Postman`, kamu bisa dengan mudah mencoba *endpoint* `API`, menambahkan 
 ---
 
 ## 6.2 Struktur Dasar dalam Postman
-Sebelum memasuki struktur dasar dari `Postman`, kamu dapat melakukan *download* melalui *website* resmi berikut: https://www.postman.com/downloads/. Sebagai pembelajaran, kita akan menggunakan `Postman` versi `9.31.30`. Kamu dapat mengunduhnya melauli tautan berikut:
-* **Windows**: https://dl.pstmn.io/download/version/9.31.30/win64
-* **MacOS x64**: https://dl.pstmn.io/download/version/9.31.30/osx
-* **MacOS arm64**: https://dl.pstmn.io/download/version/9.31.30/osx_arm64
-
-Setelah melakukan *download*, instalasi, dan pembuatan akun (jika perlu), kamu akan dihadapkan dengan **UI** aplikasi seperti ini:
+Sebelum memasuki struktur dasar dari `Postman`, kamu dapat melakukan *download* melalui *website* resmi berikut: https://www.postman.com/downloads/.
+Setelah melakukan *download*, instalasi, dan pembuatan akun, kamu akan dihadapkan dengan **UI** aplikasi seperti ini:
 
 ![Tampilan UI Postman](https://github.com/Schematics-BST/BootcampAdvance2025/blob/main/assets/6a.png)
 
