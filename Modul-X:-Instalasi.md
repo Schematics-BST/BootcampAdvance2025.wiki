@@ -108,7 +108,105 @@ source ~/.bashrc
    Hello, World!
    ```
 
+---
+
+### Bantuan
+Untuk lebih memudahkan dalam instalasi `GO`, kalian dapat menyimak video pada tautan [berikut](https://www.youtube.com/watch?v=DFiXJKIF2ss)
+
+---
+
 ## Instalasi PostgreSQL
+Berikut ini adalah langkah-langkah untuk meng-*install* sistem manajemen basis data relasional `PostgreSQL` pada berbagai sistem operasi serta konfigurasi awal untuk memastikan PostgreSQL dapat dijalankan dengan baik.
+
+### Persyaratan Sistem
+- **Sistem Operasi**:
+  - Windows 10/11 (64-bit)
+  - macOS 10.13 atau lebih baru
+  - Linux (Ubuntu 18.04+/Debian 10+/Fedora 32+)
+- **Spesifikasi Minimum**:
+  - RAM: 2GB (disarankan 4GB)
+  - Penyimpanan: 1GB ruang kosong
+
+---
+
+### Langkah 1: Download PostgreSQL
+1. Kunjungi [website resmi PostgreSQL](https://www.postgresql.org/download/)
+2. Pilih sistem operasi yang digunakan:
+   - Windows: klik **Windows installers**
+   - macOS: klik **macOS installers**
+   - Linux: pilih distribusi Linux yang sesuai
+
+   ![pg-download](https://github.com/Schematics-BST/BootcampAdvance2025/blob/main/assets/s1.png)
+
+3. Klik link yang mengarah ke **EnterpriseDB** untuk versi GUI Installer, lalu pilih versi PostgreSQL yang ingin diunduh (disarankan versi LTS terbaru)
+
+---
+
+### Langkah 2: Instalasi PostgreSQL
+
+#### Untuk Windows
+1. Jalankan file installer `.exe` yang telah diunduh
+2. Ikuti langkah-langkah berikut dalam wizard:
+   - Pilih lokasi instalasi (biarkan default jika tidak ada kebutuhan khusus)
+   - Pilih komponen yang ingin diinstal (**biarkan default**: `PostgreSQL Server`, `pgAdmin`, `StackBuilder`, `Command Line Tools`)
+   - Masukkan password untuk user `postgres` (**Harus diingat!**)
+   - Pilih port default `5432`
+   - Klik **Next** hingga selesai
+3. Setelah instalasi selesai, PostgreSQL akan otomatis terpasang dan berjalan di latar belakang
+
+#### Untuk macOS
+1. Jalankan file `.dmg` hasil unduhan dari EnterpriseDB
+2. Ikuti wizard instalasi seperti di Windows (termasuk membuat `postgres`password)
+3. PostgreSQL dan pgAdmin akan terinstal di folder Applications
+
+#### Untuk Linux (Ubuntu/Debian)
+```bash
+# Tambahkan repository resmi
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+
+# Aktifkan service PostgreSQL
+sudo systemctl enable postgresql
+sudo systemctl start postgresql
+```
+
+---
+
+### Langkah 3: Verifikasi dan Konfigurasi Awal PostgreSQL
+
+1. Setelah instalasi selesai, buka Command Prompt (CMD) atau PowerShell
+2. Jalankan perintah berikut untuk memverifikasi instalasi:
+   ```bash
+   psql --version
+   ```
+   Maka, akan keluar output seperti berikut:
+   ```bash
+   psql (PostgreSQL) 17.5
+   ```
+
+---
+
+### Langkah 4: Penyelesaian instalasi PostgreSQL
+1. Buka aplikasi `pgAdmin 4`
+2. Buat koneksi baru:
+   - Klik kanan "Servers" → Create → Server
+   - Isi detail:
+     - Name: `ButkemSCH`
+     - Host: `localhost`
+     - Port: `5432`
+     - Maintenance DB: `postgres`
+     - Username: `postgres`
+     - Password: (password yang dibuat saat instalasi)
+     ![server-connection](https://github.com/Schematics-BST/BootcampAdvance2025/blob/main/assets/s2.png)
+Maka **PostgreSQL siap digunakan!** 
+
+---
+
+### Bantuan
+Untuk lebih memudahkan dalam instalasi `PostgreSQL`, kalian dapat menyimak video pada tautan [berikut](https://www.youtube.com/watch?v=SBEtF7EfY6w)
+
+---
+
 ## Instalasi Postman
 Berikut ini langkah-langkah yang harus dilakukan untuk melakukan instalasi `Postman` beserta persyaratan minimum agar postman berjalan dengan lancar.
 ### Persyaratan Sistem
@@ -208,3 +306,10 @@ EOL
   "completed": false
 }
 ```
+
+---
+
+### Bantuan
+Untuk lebih memudahkan dalam instalasi `Postman`, kalian dapat menyimak video pada tautan [berikut](https://www.youtube.com/watch?v=q8fHowK_qHQ)
+
+---
