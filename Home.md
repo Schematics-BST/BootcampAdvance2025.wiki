@@ -1,1 +1,56 @@
-# Modul *Schematics BST Advance* 2025
+# # Modul *Schematics BST Advance* 2025
+
+# Daftar Isi
+
+### [Modul 1: Pengenalan Konsep Backend](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-1:-Pengenalan-Konsep-Backend)
+* [1.1 Definisi Back-End](#11-definisi-back-end)
+* [1.2 Jobdesc Back-End Developer](#12-jobdesc-back-end-developer)
+* [1.3 Komponen Back-End](#13-komponen-back-end)
+  * [1.3.1 Server](#131-server)
+  * [1.3.2 API](#132-api)
+  * [1.3.3 Database](#133-database)
+
+### [Modul 2: Control FLow (Percabangan & Perulangan)](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan))
+* [_Control Flow_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#control-flow)
+1. [Percabangan](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#1-percabangan)
+    1. [Percabangan _if-else_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#11-percabangan-if-else)
+         * [_if_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#if)
+         * [_if-else_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#if-else)
+         * [_if-else if_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#if-else-if)
+         * [_Nested if_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#nested-if)
+    2. [Percabangan _Switch-Case_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#12-switch-case)
+
+2. [Perulangan](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#2-perulangan)
+    1. [Perulangan _While_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#21-perulangan-while)
+    2. [Perulangan _Do-While_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#22-perulangan-do-while)
+    3. [Perulangan _For_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#23-perulangan-for)
+    4. [_Nested looping_ (Perulangan bersarang)](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#24-nested-looping-perulangan-bersarang)
+    5. [_Break_ dan _Continue_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#25-break-dan-continue)
+         * [_Break_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#break)
+         * [_Continue_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#countinue)
+    6. [_Infinite Loop_](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-2:-Control-Flow-(Percabangan-&-Perulangan)#26-infinite-loop)
+
+### [Modul 3: Array dan String](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi)
+1. [Array](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#1-array)
+    1. [Deklarasi Array](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#11-deklarasi-array)
+    2. [Dimensi Array](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#12-dimensi-array)
+2. [String](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#2-string)
+    1. [Deklarasi dan Inisialisasi string](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#21-deklarasi-dan-inisialisasi-string)
+    2. [Operasi Dasar String](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#22-operasi-dasar-string)
+3. [Fungsi](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#3-fungsi)
+    1. [Deklarasi Fungsi](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#31-deklarasi-fungsi)
+    2. [Parameter dan Return Values](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#32-parameter-dan-return-values)
+    3. [Fungsi Rekursi](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-3:-Array,-String,-dan-Fungsi#33-fungsi-rekursi)
+
+### [Modul 4: Pointer dan Struct](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-4:-Pointer-dan-Struct)
+1. [Pointer](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-4:-Pointer-dan-Struct#1-pointer)
+    1. [Variabel Pointer](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-4:-Pointer-dan-Struct#11-variabel-pointer)
+    2. [Pointer Array dan Fungsi](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-4:-Pointer-dan-Struct#12-pointer-array-dan-fungsi)
+2. [Struct](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-4:-Pointer-dan-Struct#2-struct)
+    1. [Deklarasi dan Variabel](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-4:-Pointer-dan-Struct#21-deklarasi-dan-variabel-struct)
+    2. [Array of Struct](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-4:-Pointer-dan-Struct#22-array-of-struct)
+
+### [Modul X: Instalasi C](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-X:-Instalasi-C)
+1. [Pengenalan MinGW](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-X:-Instalasi-C#1-pengenalan-mingw)
+2. [Instalasi MinGW](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-X:-Instalasi-C#2-instalasi-mingw)
+3. [IDE untuk C](https://github.com/Schematics-BST/BootcampBasic2025/wiki/Modul-X:-Instalasi-C#3-ide-untuk-c)
