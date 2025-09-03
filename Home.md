@@ -106,7 +106,7 @@
       - [2.12.A.13 Deklarasi Dan Inisialisasi Struct Secara Horizontal](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212a13-deklarasi-dan-inisialisasi-struct-secara-horizontal)  
       - [2.12.A.14 Tag property dalam struct](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212a14-tag-property-dalam-struct)  
       - [2.12.A.15 Type Alias](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212a15-type-alias)  
-        **Interface**
+ 
       - [2.12.B.1 Penerapan Interface](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212b1-penerapan-interface)  
       - [2.12.B.2 Embedded Interface](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212b2-embedded-interface)  
 
