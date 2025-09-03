@@ -11,31 +11,31 @@
   - [1.3.3 Database](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-1:-Pengenalan-Konsep-Backend#133-database)
 
 ### [Modul 2: Pengenalan Bahasa Golang](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang)
-- [2.1 Go Modules](#21-go-modules)  
-   - [2.1.1 Pengertian](#211-pengertian)  
-   - [2.1.2 Inisialisasi Module/Project Dengan Go Module](#212-inisialisasi-moduleproject-dengan-go-module)  
+- [2.1 Go Modules](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#21-go-modules)  
+   - [2.1.1 Pengertian](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#211-pengertian)  
+   - [2.1.2 Inisialisasi Module/Project Dengan Go Module](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212-inisialisasi-moduleproject-dengan-go-module)  
 
-- [2.2 Go Command](#22-go-command)  
-   - [2.2.1 go mod](#221-go-mod)  
-   - [2.2.2 go run](#222-go-run)  
-   - [2.2.3 go get](#223-go-get)  
+- [2.2 Go Command](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#22-go-command)  
+   - [2.2.1 go mod](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#221-go-mod)  
+   - [2.2.2 go run](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#222-go-run)  
+   - [2.2.3 go get](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#223-go-get)  
 
-- [2.3 Go Routines](#23-go-routines)  
+- [2.3 Go Routines](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#23-go-routines)  
 
-- [2.4 Struktur Umum Folder Proyek](#24-struktur-umum-folder-proyek)  
+- [2.4 Struktur Umum Folder Proyek](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#24-struktur-umum-folder-proyek)  
    - MVC  
-      - [2.4.A.1 Controller](#24a1-controller)  
-      - [2.4.A.2 Models](#24a2-models)  
-      - [2.4.A.3 Routes](#24a3-routes)  
-      - [2.4.A.4 Database](#24a4-database)  
-      - [2.4.A.5 DTO](#24a5-dto)  
-      - [2.4.A.6 Middleware](#24a6-middleware)  
-   - Common Folder Structures in Go  
-      - Flat Structure  
-      - Layered Structure  
-      - Domain-Driven Design (DDD)  
-      - Clean Architecture  
-      - Modular Structure  
+      - [2.4.A.1 Controller](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#24a1-controller)  
+      - [2.4.A.2 Models](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#24a2-models)  
+      - [2.4.A.3 Routes](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#24a3-routes)  
+      - [2.4.A.4 Database](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#24a4-database)  
+      - [2.4.A.5 DTO](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#24a5-dto)  
+      - [2.4.A.6 Middleware](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#24a6-middleware)  
+   - [Common Folder Structures in Go](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang)  
+      - [Flat Structure](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang)  
+      - [Layered Structure] (https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang)  
+      - [Domain-Driven Design (DDD)] (https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang)  
+      - [Clean Architecture] (https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang)  
+      - [Modular Structure] (https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang)  
 
 - [2.5 Variable](#25-variable)  
    - [2.5.1 Deklarasi Variabel Beserta Tipe Data](#251-deklarasi-variabel-beserta-tipe-data)  
