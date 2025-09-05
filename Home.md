@@ -118,4 +118,31 @@
 - [3.6 Routing dengan net/http](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#36-routing-dengan-nethttp)
 - [3.7 Middleware (net/http)](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#37-middleware-nethttp)
 
+### [Modul 4: GIN Framework](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework)
+- [4.1 Golang _Context_](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#1-golang-context)  
+   - [4.1.1. Pengertian *Context* pada Go](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#11-pengertian-context-pada-go)  
+   - [4.1.2. Cara Membuat dan Menggunakan *Context*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#12-cara-membuat-dan-menggunakan-context)  
+   - [4.1.3. Integrasi *Context* dengan *Gin*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#13-integrasi-context-dengan-gin)  
+
+- [4.2 Simple *GIN* Server](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#2-simple-gin-server)  
+   - [4.2.1. Inisialisasi *Router*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#21-inisialisasi-router)  
+   - [4.2.2. Menentukan *Rute*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#22-menentukan-rute)  
+   - [4.2.3. Mendefinisikan *Handler*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#23-mendefinisikan-handler)  
+   - [4.2.4. Menjalankan *Server*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#24-menjalankan-server)  
+
+- [4.3 Binding & Validasi *Request*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#3-binding--validasi-request)  
+   - [4.3.1. *Binding* Data](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#31-binding-data)  
+   - [4.3.2. Validasi Data](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#32-validasi-data)  
+
+- [4.4 Routing](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#4-routing)  
+   - [4.4.1. Definisi *Routing*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#41-definisi-routing)  
+   - [4.4.2. Membuat *Router* Dasar](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#42-membuat-router-dasar)  
+   - [4.4.3. *Routing* dengan Metode *HTTP*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#43-routing-dengan-metode-http)  
+   - [4.4.4. *Routing* dengan Parameter](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#44-routing-dengan-parameter)  
+   - [4.4.5. *Routing Group*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#45-routing-group)  
+
+- [4.5 Middleware (*Built-in* & *Custom*)](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#5-middleware-built-in--custom)  
+   - [4.5.1. Pengertian *Middleware*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#51-pengertian-middleware)  
+   - [4.5.2. *Built-in Middleware*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#52-built-in-middleware)  
+   - [4.5.3. *Custom Middleware*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#53-custom-middleware)
 
