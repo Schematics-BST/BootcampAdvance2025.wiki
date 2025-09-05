@@ -109,5 +109,13 @@
       - [2.12.B.1 Penerapan Interface](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212b1-penerapan-interface)  
       - [2.12.B.2 Embedded Interface](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-2:-Pengenalan-bahasa-Golang#212b2-embedded-interface)  
 
+### [Modul 3: REST API](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API)
+- [3.1 Definisi REST API](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#31-definisi-rest-api)
+- [3.2 Method REST API](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#32-method-rest-api)
+- [3.3 Package net/http](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#33-package-nethttp)
+- [3.4 Simple HTTP Server](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#34-simple-http-server)
+- [3.5 Request & Response (net/http)](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#35-request--response-nethttp)
+- [3.6 Routing dengan net/http](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#36-routing-dengan-nethttp)
+- [3.7 Middleware (net/http)](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-3:-REST-API#37-middleware-nethttp)
 
 
