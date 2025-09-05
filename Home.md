@@ -147,7 +147,7 @@
    - [4.5.3. *Custom Middleware*](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-4:-GIN-Framework#53-custom-middleware)
 
 ### [Modul 5: Database & GORM](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM)
-- [5.1 Jenis-jenis Database](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#51-jenis-jenis-database)  
+- [5.1 Jenis-jenis Database](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#51-jenis-jenis-database-relasional-dan-non-relasional)  
 - [5.2 Definisi ORM](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#52-definisi-orm)
 
 - [5.3 Declaring Model](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#53-declaring-model)  
@@ -156,10 +156,10 @@
 - [5.4 Koneksi ke Database](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#54-koneksi-ke-database)  
 
 - [5.5 CRUD](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#55-crud)  
-  - [CREATE](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#a-create)  
-  - [QUERY](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#b-query)  
-  - [UPDATE](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#c-update)  
-  - [DELETE](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#d-delete)  
+  - [CREATE](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#acreate)  
+  - [QUERY](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#bquery)  
+  - [UPDATE](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#cupdate)  
+  - [DELETE](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#ddelete)  
 
 - [5.6 Asosiasi](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#56-asosiasi)  
   - [5.6.1 Has One](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#561-has-one)  
@@ -167,4 +167,5 @@
   - [5.6.3 Many to Many](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#563-many2many)  
 
 - [5.7 Migrate](https://github.com/Schematics-BST/BootcampAdvance2025/wiki/Modul-5:-Database-&-GORM#57-migrate)  
+
 
